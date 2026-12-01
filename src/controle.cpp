@@ -9,3 +9,10 @@ void onControllerConnected(ControllerPtr ctl) {
         Serial.println("Controle conectado");
     }
 }
+
+void onControllerDisconnected(ControllerPtr ctl) {
+    if(contolle == ctl){
+        controlle = nullptr;
+        Serial.println("Controle desconectado");
+    }
+}
