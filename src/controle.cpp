@@ -1,11 +1,18 @@
-//implementação das funções
-#include "controle.h"
+#include <Bluepad32.h>
 
-static ControllerPtr controle = nullptr;
+ControllerPtr controle = nullptr;
 
 void onControllerConnected(ControllerPtr ctl) {
-    if(controle == nullptr) {
+    if(controler == nullptr) {
         controle = ctl;
-        Serial.println("Controle conectado");
+        Serial.println("Controle conectado: %s/n", ctl->getName().c_str());
     }
 }
+
+void onControllerDisconnected(ControllerPtr ctl) {
+    if(controle == ctl) {
+        controle = nullptr;
+        Serial.println("Controle disconectado")
+    }
+}
+
