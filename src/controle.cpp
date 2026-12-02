@@ -1,4 +1,4 @@
-//implementação das funções
+//implementação das funçõess
 #include "controle.h"
 
 static ControllerPtr controle = nullptr;

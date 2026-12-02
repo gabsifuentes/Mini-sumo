@@ -1,4 +1,4 @@
-//implementação das funções 
+//declaração das funções
 #include <Bluepad32.h>
 
 void onControllerConnected(ControllerPtr ctl);
