@@ -11,6 +11,35 @@ const int BIN2 = 22;
 // LOW = ponte H desligada, HIGH = ligada
 const int STBY = 27;  
 
-const int vel = 150;
+const int VEL = 150;
+
+void ir_frente(int vel) {
+    digitalWrite(AIN1, HIGH);
+    digitalWrite(AIN2, LOW);
+
+    digitalWrite(BIN1, HIGH);
+    digitalWrite(BIN2, LOW);
+
+    analogWrite(PWMA, vel);
+    analogWrite(PWMB, vel);
+}
+
+void ir_tras(int vel) {
+    digitalWrite(AIN1, LOW);
+    digitalWrite(AIN2, HIGH);
+
+    digitalWrite(BIN1, LOW);
+    digitalWrite(BIN2, HIGH);
+
+    analogWrite(PWMA, vel);
+    analogWrite(PWMB, vel);
+}
+
+void freiar(int vel) {
+    digitalWrite(AIN1, HIGH);
+    digitalWrite(AIN2, HIGH);
+    digitalWrite(BIN1, HIGH);
+    digitalWrite(BIN2, HIGH);
+}
 
 
