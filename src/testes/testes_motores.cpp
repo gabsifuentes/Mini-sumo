@@ -13,7 +13,7 @@ const int STBY = 27;
 
 const int VEL = 150;
 
-void ir_frente(int vel) {
+void ir_frente(int vel) { //motor A e B girando em sentido horário
     digitalWrite(AIN1, HIGH);
     digitalWrite(AIN2, LOW);
 
@@ -24,7 +24,7 @@ void ir_frente(int vel) {
     analogWrite(PWMB, vel);
 }
 
-void ir_tras(int vel) {
+void ir_tras(int vel) { //motor A e B girando em sentindo anti-horário
     digitalWrite(AIN1, LOW);
     digitalWrite(AIN2, HIGH);
 
@@ -35,7 +35,7 @@ void ir_tras(int vel) {
     analogWrite(PWMB, vel);
 }
 
-void freiar(int vel) {
+void freiar(int vel) { //motor A e B travados
     digitalWrite(AIN1, HIGH);
     digitalWrite(AIN2, HIGH);
     digitalWrite(BIN1, HIGH);
@@ -45,7 +45,7 @@ void freiar(int vel) {
     analogWrite(PWMB, vel);
 }
 
-void girar_direita(int vel) {
+void girar_direita(int vel) { //motor A horário e motor B anti-horario
     digitalWrite(AIN1, HIGH);
     digitalWrite(AIN2, LOW);
 
@@ -56,7 +56,7 @@ void girar_direita(int vel) {
     analogWrite(PWMB, vel);
 }
 
-void girar_esquerda(int vel) {
+void girar_esquerda(int vel) { //motor A anti-horário e motor B horário
     digitalWrite(AIN1, LOW);
     digitalWrite(AIN2, HIGH);
 
@@ -68,9 +68,6 @@ void girar_esquerda(int vel) {
 }
 
 void setup(){
-    Serial.begin(115200);
-    
-    pinMode(PWMA, OUTPUT);
     pinMode(PWMA, OUTPUT);
     pinMode(PWMB, OUTPUT);
     pinMode(AIN1, OUTPUT);
@@ -81,6 +78,34 @@ void setup(){
     pinMode(STBY, OUTPUT); //liga ponte H
     digitalWrite(STBY, HIGH);
 
+
     Serial.println("Teste motores");
     delay(3000);
+}
+
+void loop(){
+
+    Serial.printf("Direção: frente, velocidade: %d\n", VEL)
+    ir_frente(VEL);
+    delay(2000);
+    freiar();
+    delay(2000);
+
+    Serial.printf("Direção: tras, velocidade: %d\n", VEL)
+    ir_tras(VEL);
+    delay(2000);
+    freiar();
+    delay(2000);
+
+    Serial.printf("Direção: direita, velocidade: %d\n", VEL);
+    girar_direita(VEL);
+    delay(2000);
+    freiar();
+    delay(2000);
+
+    Serial.printf("Direção: esquerda, velocidade: %d\n", VEL);
+    girar_esquerda(VEL);
+    delay(2000);
+    freiar();
+    delay(2000);
 }
