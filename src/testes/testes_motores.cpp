@@ -35,14 +35,14 @@ void ir_tras(int vel) { //motor A e B girando em sentindo anti-horário
     analogWrite(PWMB, vel);
 }
 
-void freiar(int vel) { //motor A e B travados
+void freiar() { //motor A e B travados
     digitalWrite(AIN1, HIGH);
     digitalWrite(AIN2, HIGH);
     digitalWrite(BIN1, HIGH);
     digitalWrite(BIN2, HIGH);
 
-    analogWrite(PWMA, vel);
-    analogWrite(PWMB, vel);
+    analogWrite(PWMA, 0);
+    analogWrite(PWMB, 0);
 }
 
 void girar_direita(int vel) { //motor A horário e motor B anti-horario
