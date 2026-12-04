@@ -68,6 +68,7 @@ void girar_esquerda(int vel) { //motor A anti-horário e motor B horário
 }
 
 void setup(){
+    Serial.begin(115200);
     pinMode(PWMA, OUTPUT);
     pinMode(PWMB, OUTPUT);
     pinMode(AIN1, OUTPUT);
@@ -85,13 +86,13 @@ void setup(){
 
 void loop(){
 
-    Serial.printf("Direção: frente, velocidade: %d\n", VEL)
+    Serial.printf("Direção: frente, velocidade: %d\n", VEL);
     ir_frente(VEL);
     delay(2000);
     freiar();
     delay(2000);
 
-    Serial.printf("Direção: tras, velocidade: %d\n", VEL)
+    Serial.printf("Direção: tras, velocidade: %d\n", VEL);
     ir_tras(VEL);
     delay(2000);
     freiar();
