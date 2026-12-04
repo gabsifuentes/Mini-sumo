@@ -66,3 +66,21 @@ void girar_esquerda(int vel) {
     analogWrite(PWMA, vel);
     analogWrite(PWMB, vel);
 }
+
+void setup(){
+    Serial.begin(115200);
+    
+    pinMode(PWMA, OUTPUT);
+    pinMode(PWMA, OUTPUT);
+    pinMode(PWMB, OUTPUT);
+    pinMode(AIN1, OUTPUT);
+    pinMode(AIN2, OUTPUT);
+    pinMode(BIN1, OUTPUT);
+    pinMode(BIN2, OUTPUT);
+
+    pinMode(STBY, OUTPUT); //liga ponte H
+    digitalWrite(STBY, HIGH);
+
+    Serial.println("Teste motores");
+    delay(3000);
+}
