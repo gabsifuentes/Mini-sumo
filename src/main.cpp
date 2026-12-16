@@ -1,3 +1,4 @@
 #include <Arduino.h>
-#include "controle.h"
+#include "Controle.h"
+#include "MotorCC.h"
 
