@@ -3,6 +3,7 @@
 
 static ControllerPtr controle = nullptr;
 const int BUZZER = 23;
+const int ZONA_MORTA = 50;
 
 const int BUZZER_LIGA = HIGH;
 const int BUZZER_DESLIGA = !BUZZER_LIGA;
@@ -50,3 +51,26 @@ void bipar(int vezes, int duracao) {
         delay(duracao);
     }
 }
+
+int lerFrente() {
+    if (!controleConectado()) {
+        return 0;
+    }
+    int valor = (controle->throttle() - controle->brake()) / 2;  // -511(esquerda) a 511(direita)
+    if (abs(valor) < ZONA_MORTA) {
+        return 0;
+    }
+    return valor;
+}
+
+int lerGiro() {
+    if (!controleConectado()) {
+        return 0;
+    }
+    int valor = controle->axisX();
+    if (abs(valor) < ZONA_MORTA) {
+        return 0;
+    }
+    return valor;
+}
+
