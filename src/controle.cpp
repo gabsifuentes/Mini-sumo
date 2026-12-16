@@ -17,3 +17,20 @@ void onControllerDisconnected(ControllerPtr ctl) {
     }
 }
 
+void iniciarControle() {
+    BP32.setup(&onControllerConnected, &onControllerDisconnected);
+    Serial.println("Controle iniciado");
+}
+
+void atualizarControle() {
+    BP32.update();
+}
+
+void encerrarControle() {
+    controle = nullptr;
+    Serial.println("Controle encerrado");
+}
+
+bool controleConectado() {
+    return controle != nullptr && controle->isconnected();
+}
