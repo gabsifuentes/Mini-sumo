@@ -2,6 +2,10 @@
 #include "controle.h"
 
 static ControllerPtr controle = nullptr;
+const int BUZZER = 23;
+
+const int BUZZER_LIGA = HIGH;
+const int BUZZER_DESLIGA = !BUZZER_LIGA;
 
 void onControllerConnected(ControllerPtr ctl) {
     if(controle == nullptr) {
@@ -18,6 +22,9 @@ void onControllerDisconnected(ControllerPtr ctl) {
 }
 
 void iniciarControle() {
+    pinMode(BUZZER, OUTPUT);
+    digitalWrite(BUZZER, BUZZER_DESLIGA);
+
     BP32.setup(&onControllerConnected, &onControllerDisconnected);
     Serial.println("Controle iniciado");
 }
@@ -32,5 +39,14 @@ void encerrarControle() {
 }
 
 bool controleConectado() {
-    return controle != nullptr && controle->isconnected();
+    return controle != nullptr && controle->isonnected();
+}
+
+void bipar(int vezes, int duracao) {
+    for (int i = 0; i < vezes; i++) {
+        digitalWrite(BUZZER, BUZZER_LIGA);
+        delay(duracao);
+        digitalWrite(BUZZER, BUZZER_DESLIGA);
+        delay(duracao);
+    }
 }
