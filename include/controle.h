@@ -5,7 +5,10 @@
 
 void onControllerConnected(ControllerPtr ctl);
 void onControllerDisconnected(ControllerPtr ctl);
+
 void iniciarControle();
 void atualizarControle();
 void encerrarControle();
 bool controleConectado();
+
+void bipar(int vezes, int duracao);
