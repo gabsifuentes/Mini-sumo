@@ -1,7 +1,7 @@
 //implementação das funçõess
 #include "controle.h"
 
-//const uint8_t HondaControl[6] = {0xAA, 0xBB, 0xCC, 0x11, 0x22, 0x33};
+const uint8_t HondaControl[6] = {0x4B, 0xAF, 0xF3, 0x69, 0x8E, 0x9A};
 
 static ControllerPtr controle = nullptr;
 const int BUZZER = 23;
