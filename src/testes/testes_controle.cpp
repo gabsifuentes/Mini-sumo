@@ -27,13 +27,12 @@ void onControllerConnected(ControllerPtr ctl) {
 }
 
 void onControllerDisconnected(ControllerPtr ctl) {
-    if(contole == ctl){
+    if(controle == ctl){
         controle = nullptr;
         Serial.println("Controle desconectado");
         bipar(3, 100);
     }
 }
-
 
 void setup() {
     Serial.begin(115200);
@@ -42,7 +41,7 @@ void setup() {
 
     BP32.setup(&onControllerConnected, &onControllerDisconnected);
 
-    Serial.println("Teste controle - coloque o controle em modo de pareamento");
+    Serial.println("Teste controle");
     bipar(2, 100); 
 }
 

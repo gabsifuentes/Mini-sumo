@@ -12,3 +12,6 @@ void encerrarControle();
 bool controleConectado();
 
 void bipar(int vezes, int duracao);
+
+int lerFrente();
+int lerGiro(); //+ direita -esquerda
