@@ -1,5 +1,6 @@
 //implementação das funçõess
 #include "controle.h"
+#include "config.h"
 
 const uint8_t HondaControl[6] = {0x4B, 0xAF, 0xF3, 0x69, 0x8E, 0x9A};
 
@@ -28,9 +29,12 @@ void onControllerDisconnected(ControllerPtr ctl) {
     }
 }
 
+void iniciarControle() {
+    pinMode(BUZZER, OUTPUT);
+    digitalWrite(BUZZER, BUZZER_DESLIGA);
 
-void atualizarControle() {
-    BP32.update();
+    BP32.setup(&onControllerConnected, &onControllerDisconnected);
+    Serial.println("Controle iniciado");
 }
 
 void encerrarControle() {
