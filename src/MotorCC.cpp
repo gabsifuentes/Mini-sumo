@@ -1,4 +1,3 @@
-
 #include "MotorCC.h"
 
 MotorCC::MotorCC(uint8_t in1, uint8_t in2, uint8_t pwm) {
