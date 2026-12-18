@@ -4,10 +4,9 @@
 const uint8_t HondaControl[6] = {0x4B, 0xAF, 0xF3, 0x69, 0x8E, 0x9A};
 
 static ControllerPtr controle = nullptr;
-const int BUZZER = 23;
 
 const int BUZZER_LIGA = HIGH;
-const int BUZZER_DESLIGA = !BUZZER_LIGA;
+const int BUZZER_DESLIGA = LOW;
 const int ZONA_MORTA = 50; //analogicas
 
 void onControllerConnected(ControllerPtr ctl) {
@@ -29,13 +28,6 @@ void onControllerDisconnected(ControllerPtr ctl) {
     }
 }
 
-void iniciarControle() {
-    pinMode(BUZZER, OUTPUT);
-    digitalWrite(BUZZER, BUZZER_DESLIGA);
-
-    BP32.setup(&onControllerConnected, &onControllerDisconnected);
-    Serial.println("Controle iniciado");
-}
 
 void atualizarControle() {
     BP32.update();
@@ -62,3 +54,18 @@ void bipar(int vezes, int duracao) {
     }
 }
 
+static int aplicarZonaMorta(int valor) {
+    return (abs(valor) < ZONA_MORTA) ? 0 : valor;
+}
+
+int lerFrente() {
+    if (!controleConectado()) return 0;
+    int y = aplicarZonaMorta(-controle->axisY()); // no Bluepad32, frente é negativo
+    return constrain(map(y, -512, 512, -255, 255), -255, 255);
+}
+
+int lerGiro() {
+    if (!controleConectado()) return 0;
+    int x = aplicarZonaMorta(controle->axisX());
+    return constrain(map(x, -512, 512, -255, 255), -255, 255);
+}
