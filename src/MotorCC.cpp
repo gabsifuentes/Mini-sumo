@@ -4,7 +4,7 @@ MotorCC::MotorCC(uint8_t in1, uint8_t in2, uint8_t pwm) {
     pino1 = in1;
     pino2 = in2;
     pinoPWM = pwm;
-    vel = 100;
+    vel = 255;
 }
 
 void MotorCC::begin() {
