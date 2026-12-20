@@ -9,14 +9,18 @@ static ControllerPtr controle = nullptr;
 const int ZONA_MORTA = 50; //analogicas
 
 void onControllerConnected(ControllerPtr ctl) {
-    if(controle == nullptr) {
+    ControllerProperties properties = ctl->getProperties();
+
+    if (memcmp(properties.btaddr, HondaControl, 6) != 0) {
+        Serial.println("Controle desconhecido, recusado");
+        ctl->disconnect();
+        return;
+    }
+
+    if (controle == nullptr) {
         controle = ctl;
         Serial.println("Controle conectado");
-        ControllerProperties properties = ctl->getProperties();
-        Serial.printf("VID=0x%04x, PID=0x%04x, BTAddr=%02x:%02x:%02x:%02x:%02x:%02x\n",
-            properties.vendor_id, properties.product_id,
-            properties.btaddr[0], properties.btaddr[1], properties.btaddr[2],
-            properties.btaddr[3], properties.btaddr[4], properties.btaddr[5]);
+        bipar(1, 300);
     }
 }
 
