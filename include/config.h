@@ -14,10 +14,12 @@ constexpr uint8_t PIN_IN2B = 22;
 constexpr uint8_t PIN_PWMB = 26;
 
 //STANDBY:
-constexpr uint8_t PIN_STBY = 27;
+constexpr uint8_t STBY = 27;
 
 //BUZZER:
-constexpr uint8_t PIN_BUZZER = 23;
+constexpr uint8_t BUZZER = 23;
+constexpr int BUZZER_LIGA = HIGH;
+constexpr int BUZZER_DESLIGA = LOW;
 
 //VELOCIDADE:
 constexpr uint8_t PIN_VELOCIDADE_MAX = 255;

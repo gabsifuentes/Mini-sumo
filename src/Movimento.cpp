@@ -1,5 +1,6 @@
 //implementação das funções de movimento
 #include "Movimento.h"
+#include "Controle.h"
 #include "config.h"
 #include "MotorCC.h"
 
@@ -22,8 +23,8 @@ static void acionarMotor(MotorCC &motor, int vel) {
 }
 
 void iniciarMotores() {
-    pinMode(PIN_STBY, OUTPUT);
-    digitalWrite(PIN_STBY, HIGH); // liga a ponte H
+    pinMode(STBY, OUTPUT);
+    digitalWrite(STBY, HIGH); // liga a ponte H
 
     motorEsq.begin();
     motorDir.begin();

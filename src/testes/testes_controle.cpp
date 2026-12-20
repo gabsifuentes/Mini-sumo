@@ -4,7 +4,7 @@
 const int BUZZER = 23;
 
 const int BUZZER_LIGA = HIGH;
-const int BUZZER_DESLIGA = !BUZZER_LIGA;
+const int BUZZER_DESLIGA = LOW;
 
 ControllerPtr controle = nullptr;  
 
