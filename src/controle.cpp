@@ -72,7 +72,7 @@ static int aplicarZonaMorta(int valor) {
 int lerFrente() {
     if (!controleConectado()) return 0;
     int r2 = lerGatilho(controle->throttle());  //0 a 1023
-    int l2 = lerGatilho(controle->throttle());
+    int l2 = lerGatilho(controle->brake());
     return map(r2 - l2, -1023, 1023, -255, 255);
 }
 
