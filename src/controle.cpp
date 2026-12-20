@@ -7,6 +7,11 @@ const uint8_t HondaControl[6] = {0x4B, 0xAF, 0xF3, 0x69, 0x8E, 0x9A};
 static ControllerPtr controle = nullptr;
 
 const int ZONA_MORTA = 50; //analogicas
+const int ZONA_MORTA_GATILHO = 30;
+
+static int lerGatilho(int valor) {
+    return (valor < ZONA_MORTA_GATILHO) ? 0 : valor;
+}
 
 void onControllerConnected(ControllerPtr ctl) {
     ControllerProperties properties = ctl->getProperties();
@@ -66,8 +71,9 @@ static int aplicarZonaMorta(int valor) {
 
 int lerFrente() {
     if (!controleConectado()) return 0;
-    int y = aplicarZonaMorta(-controle->axisY()); // no Bluepad32, frente é negativo
-    return constrain(map(y, -512, 512, -255, 255), -255, 255);
+    int r2 = lerGatilho(controle->throttle());  //0 a 1023
+    int l2 = lerGatilho(controle->throttle());
+    return map(r2 - l2, -1023, 1023, -255, 255);
 }
 
 int lerGiro() {
