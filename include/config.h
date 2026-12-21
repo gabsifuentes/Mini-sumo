@@ -27,7 +27,4 @@ constexpr uint8_t PIN_VELOCIDADE_MIN = 0;
 constexpr uint8_t PIN_VELOCIDADE_PADRAO = 100;
 
 
-
-
-
 #endif
