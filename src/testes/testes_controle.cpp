@@ -18,11 +18,15 @@ void bipar(int vezes, int duracao) {
 }
 
 void onControllerConnected(ControllerPtr ctl) {
-    if(controle == nullptr) {
+    ControllerProperties properties = ctl->getProperties();
+
+    Serial.printf("Endereco: %02X:%02X:%02X:%02X:%02X:%02X\n",
+                  properties.btaddr[0], properties.btaddr[1], properties.btaddr[2],
+                  properties.btaddr[3], properties.btaddr[4], properties.btaddr[5]);
+
+    if (controle == nullptr) {
         controle = ctl;
         Serial.println("Controle conectado");
-        Serial.println(ctl->getModelName());
-        bipar(1, 300); 
     }
 }
 
@@ -37,7 +41,7 @@ void onControllerDisconnected(ControllerPtr ctl) {
 void setup() {
     Serial.begin(115200);
     pinMode(BUZZER, OUTPUT);
-    digitalWrite(BUZZER, BUZZER_DESLIGA); 
+    digitalWrite(BUZZER, BUZZER_LIGA); 
 
     BP32.setup(&onControllerConnected, &onControllerDisconnected);
 
@@ -47,19 +51,6 @@ void setup() {
 
 void loop() {
     BP32.update();
-
-    if (controle != nullptr && controle->isConnected()) {
-        //analógicos: -511 a 512 | gatilhos: 0 a 1023
-        Serial.printf("Esq X:%4d Y:%4d | Dir X:%4d Y:%4d | L2:%4d R2:%4d | botoes:0x%04x\n",
-                      controle->axisX(), controle->axisY(),
-                      controle->axisRX(), controle->axisRY(),
-                      controle->brake(), controle->throttle(),
-                      controle->buttons());
-
-        if (controle->a()) {  //A no Xbox, X no PS, B no Switch
-            bipar(1, 50);
-        }
-    }
 
     delay(100);
 }
