@@ -37,10 +37,8 @@ void onControllerDisconnected(ControllerPtr ctl) {
 }
 
 void iniciarControle() {
-    pinMode(BUZZER, OUTPUT);
-    digitalWrite(BUZZER, BUZZER_DESLIGA);
-
     BP32.setup(&onControllerConnected, &onControllerDisconnected);
+    bipar(2, 100);
     Serial.println("Controle iniciado");
 }
 
@@ -57,6 +55,9 @@ bool controleConectado() {
 }
 
 void bipar(int vezes, int duracao) {
+    pinMode(BUZZER, OUTPUT);
+    digitalWrite(BUZZER, BUZZER_DESLIGA);
+
     for (int i = 0; i < vezes; i++) {
         digitalWrite(BUZZER, BUZZER_LIGA);
         delay(duracao);
