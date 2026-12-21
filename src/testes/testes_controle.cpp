@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include <Bluepad32.h>
 
-const int BUZZER = 23;
+const int BUZZER = 22;
 
 const int BUZZER_LIGA = HIGH;
 const int BUZZER_DESLIGA = LOW;
@@ -34,7 +34,6 @@ void onControllerDisconnected(ControllerPtr ctl) {
     if(controle == ctl){
         controle = nullptr;
         Serial.println("Controle desconectado");
-        bipar(3, 100);
     }
 }
 
@@ -52,5 +51,5 @@ void setup() {
 void loop() {
     BP32.update();
 
-    delay(100);
+    delay(500);
 }
