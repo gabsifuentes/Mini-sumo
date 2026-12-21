@@ -2,7 +2,7 @@
 #include "controle.h"
 #include "config.h"
 
-const uint8_t HondaControl[6] = {0x4B, 0xAF, 0xF3, 0x69, 0x8E, 0x9A};
+const uint8_t HondaControl[6] = {0xEC, 0x83, 0x50, 0x74, 0x5E, 0xDD};
 
 static ControllerPtr controle = nullptr;
 
@@ -78,6 +78,11 @@ int lerFrente() {
     if (!controleConectado()) return 0;
     int r2 = lerGatilho(controle->throttle());  //0 a 1023
     int l2 = lerGatilho(controle->brake());
+    if(l2 != 0){
+        Serial.println("Trás");
+    } else{
+        Serial.println("Frente");
+    }
     return map(r2 - l2, -1023, 1023, -255, 255);
 }
 

@@ -1,6 +1,6 @@
 //implementação das funções de movimento
 #include "Movimento.h"
-#include "Controle.h"
+#include "controle.h"
 #include "config.h"
 #include "MotorCC.h"
 
@@ -39,7 +39,13 @@ void moverRobo(int velEsq, int velDir) {
 void dirigir(int frente, int giro) {
     int velEsq = frente + giro;
     int velDir = frente - giro;
-    moverRobo(velEsq, velDir); // acionarMotor limita a -255..255
+    moverRobo(velEsq, velDir); 
+    // acionarMotor limita a -255..255
+    if(velEsq > velDir){
+        Serial.println("Esquerda");
+    } else {
+        Serial.println("Direita");
+    }
 }
 
 void pararRobo() {

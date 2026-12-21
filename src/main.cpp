@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include "config.h"
-#include "Controle.h"
+#include "controle.h"
 #include "MotorCC.h"
 #include "Movimento.h"
 
