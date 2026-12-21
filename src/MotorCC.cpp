@@ -36,6 +36,6 @@ void MotorCC::tras() {
 void MotorCC::parar() {
     analogWrite(pinoPWM, 0);
 
-    digitalWrite(pino1, LOW);
-    digitalWrite(pino2, LOW);
+    digitalWrite(pino1, HIGH);
+    digitalWrite(pino2, HIGH);
 }
