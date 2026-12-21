@@ -24,7 +24,7 @@ constexpr int BUZZER_DESLIGA = LOW;
 //VELOCIDADE:
 constexpr uint8_t PIN_VELOCIDADE_MAX = 255;
 constexpr uint8_t PIN_VELOCIDADE_MIN = 0;
-constexpr uint8_t PIN_VELOCIDADE_PADRAO = 100;
+constexpr uint8_t PIN_VELOCIDADE_PADRAO = 150;
 
 
 #endif

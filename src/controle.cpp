@@ -1,13 +1,14 @@
 //implementação das funçõess
 #include "Controle.h"
 #include "config.h"
+#include <uni.h> 
 
 const uint8_t HondaControl[6] = {0x9C, 0xAA, 0x1B, 0xA2, 0x63, 0x3D};
 
 static ControllerPtr controle = nullptr;
 
-const int ZONA_MORTA = 50; //analogicas
-const int ZONA_MORTA_GATILHO = 30;
+const int ZONA_MORTA = 25; //analogicas
+const int ZONA_MORTA_GATILHO = 10;
 
 static int lerGatilho(int valor) {
     return (valor < ZONA_MORTA_GATILHO) ? 0 : valor;
@@ -15,6 +16,10 @@ static int lerGatilho(int valor) {
 
 void onControllerConnected(ControllerPtr ctl) {
     ControllerProperties properties = ctl->getProperties();
+
+    Serial.printf("Tentando conectar: %02X:%02X:%02X:%02X:%02X:%02X\n",
+        properties.btaddr[0], properties.btaddr[1], properties.btaddr[2],
+        properties.btaddr[3], properties.btaddr[4], properties.btaddr[5]);
 
     if (memcmp(properties.btaddr, HondaControl, 6) != 0) {
         Serial.println("Controle desconhecido, recusado");
@@ -38,6 +43,7 @@ void onControllerDisconnected(ControllerPtr ctl) {
 
 void iniciarControle() {
     BP32.setup(&onControllerConnected, &onControllerDisconnected);
+    uni_bt_allowlist_set_enabled(false);
     bipar(2, 100);
     Serial.println("Controle iniciado");
 }

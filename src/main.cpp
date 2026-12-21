@@ -8,7 +8,6 @@ void setup() {
     Serial.begin(115200);
     iniciarMotores();
     iniciarControle();
-
 }
 
 void loop() {
