@@ -6,18 +6,18 @@
 //MOTOR A:
 constexpr uint8_t PIN_IN1A = 18;
 constexpr uint8_t PIN_IN2A = 19;
-constexpr uint8_t PIN_PWMA = 25;
+constexpr uint8_t PIN_PWMA = 21;
 
 //MOTOR B:
-constexpr uint8_t PIN_IN1B = 21;
-constexpr uint8_t PIN_IN2B = 22;
-constexpr uint8_t PIN_PWMB = 26;
+constexpr uint8_t PIN_IN1B = 16;
+constexpr uint8_t PIN_IN2B = 27;
+constexpr uint8_t PIN_PWMB = 4;
 
 //STANDBY:
-constexpr uint8_t STBY = 27;
+constexpr uint8_t STBY = 17;
 
 //BUZZER:
-constexpr uint8_t BUZZER = 23;
+constexpr uint8_t BUZZER = 22;
 constexpr int BUZZER_LIGA = HIGH;
 constexpr int BUZZER_DESLIGA = LOW;
 
