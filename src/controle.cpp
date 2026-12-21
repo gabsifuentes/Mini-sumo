@@ -1,9 +1,8 @@
 //implementação das funçõess
-#include "Controle.h"
+#include "controle.h"
 #include "config.h"
-#include <uni.h> 
 
-const uint8_t HondaControl[6] = {0x9C, 0xAA, 0x1B, 0xA2, 0x63, 0x3D};
+const uint8_t HondaControl[6] = {0x4B, 0xAF, 0xF3, 0x69, 0x8E, 0x9A};
 
 static ControllerPtr controle = nullptr;
 
@@ -43,7 +42,6 @@ void onControllerDisconnected(ControllerPtr ctl) {
 
 void iniciarControle() {
     BP32.setup(&onControllerConnected, &onControllerDisconnected);
-    uni_bt_allowlist_set_enabled(false);
     bipar(2, 100);
     Serial.println("Controle iniciado");
 }
